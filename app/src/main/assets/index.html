@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>随身收音机</title>
+  <link rel="stylesheet" href="radio.css">
+  <script src="radio.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true"><defs>
+    <symbol id="i-radio" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M5 8 18 3M6.5 12h7m-7 4h7"/><circle cx="17" cy="14" r="1.5"/></symbol>
+    <symbol id="i-stations" viewBox="0 0 24 24"><rect x="4" y="4" width="5" height="5" rx="1"/><rect x="15" y="4" width="5" height="5" rx="1"/><rect x="4" y="15" width="5" height="5" rx="1"/><rect x="15" y="15" width="5" height="5" rx="1"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 8.7c0 4.2-8.8 9.3-8.8 9.3S3.2 12.9 3.2 8.7a4.5 4.5 0 0 1 8.8-1 4.5 4.5 0 0 1 8.8 1Z"/></symbol>
+    <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5"/><path d="M12 10v3l2 1.5M10 2.7h4M18 6l1.2-1.1"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4.5 4.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M9 5.8v12.4L18 12Z" fill="currentColor" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6.3v11.4m6-11.4v11.4" stroke-width="3"/></symbol>
+    <symbol id="i-retry" viewBox="0 0 24 24"><path d="M19 10a7 7 0 1 0-.8 5M19 5v5h-5"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4a12 12 0 0 1 0 16M12 4a12 12 0 0 0 0 16"/></symbol>
+    <symbol id="i-focus" viewBox="0 0 24 24"><path d="M4 9V5h5m6 0h5v4m0 6v4h-5m-6 0H4v-4"/></symbol>
+    <symbol id="i-unfocus" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></symbol>
+  </defs></svg>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand"><svg class="icon" aria-hidden="true"><use href="#i-radio"></use></svg><span>随身收音机</span></div>
+      <div class="top-actions">
+        <button class="timer focus-control" id="focus" aria-label="进入横屏专注模式"><svg class="icon" aria-hidden="true"><use id="focus-icon" href="#i-focus"></use></svg><span id="focus-label">横屏</span></button>
+        <button class="timer" id="timer" aria-label="定时停止"><svg class="icon" aria-hidden="true"><use href="#i-timer"></use></svg><span id="timer-label">定时</span></button>
+      </div>
+    </header>
+
+    <main id="main" class="content">
+      <section id="listen-screen" aria-label="收听">
+        <div class="radio-unit">
+          <div class="handle" aria-hidden="true"></div>
+          <section class="case" aria-label="收音机面板">
+            <div class="display">
+              <div class="display-top"><span id="station-meta">网络电台</span><span class="reception"><i></i><span id="state-label" role="status">待播放</span></span></div>
+              <h1 id="station-title">请选择电台</h1>
+              <p id="player-error" hidden>暂时连不上这家电台，可以重试或换台。</p>
+              <div class="dial-control">
+                <div class="dial-label"><label for="dial">调台</label><span id="dial-position"></span></div>
+                <input type="range" id="dial" min="0" max="0" value="0" aria-label="选择电台">
+              </div>
+            </div>
+            <div class="face">
+              <div class="channel-controls">
+                <div class="speaker" aria-hidden="true"></div>
+                <div class="channel-buttons">
+                  <button id="previous" aria-label="上一台"><svg class="icon" aria-hidden="true"><use href="#i-prev"></use></svg></button>
+                  <button id="next" aria-label="下一台"><svg class="icon" aria-hidden="true"><use href="#i-next"></use></svg></button>
+                </div>
+              </div>
+              <button class="tune-knob" id="play" aria-label="播放电台">
+                <span class="knob-face"><svg class="icon" aria-hidden="true"><use id="play-icon" href="#i-play"></use></svg></span>
+                <span class="knob-label" id="play-label">播放</span>
+              </button>
+            </div>
+          </section>
+        </div>
+        <div class="section-heading"><h2 id="featured-title">常听电台</h2><button id="view-all">添加电台<svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></button></div>
+        <div class="station-list" id="featured"></div>
+      </section>
+
+      <section id="catalog-screen" hidden>
+        <div class="section-heading wide"><div><h1>我的电台</h1><p id="station-count"></p></div><button id="add-open" class="button-secondary">添加电台</button></div>
+        <div class="search-box"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg><input id="catalog-search" type="search" placeholder="按电台名称搜索" aria-label="搜索我的电台"></div>
+        <div class="station-list" id="stations"></div>
+        <button class="button-secondary load-more" id="load-more" hidden>显示更多电台</button>
+      </section>
+
+      <section id="saved-screen" hidden>
+        <div class="section-heading wide"><h1>收藏</h1></div>
+        <div class="station-list" id="saved"></div>
+        <button class="button-secondary empty-action" id="find-stations">去找电台<svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+      </section>
+
+      <section id="add-screen" hidden>
+        <div class="section-heading wide"><h1>添加电台</h1></div>
+        <p id="paste-instructions" class="paste-instructions">在电台网站复制 HTTPS 音频地址。回到这里，长按地址框，点「粘贴」。</p>
+        <form class="station-form" id="station-form" novalidate>
+          <label>电台名称（选填）
+            <span class="search-box"><input name="stationName" type="text" maxlength="130" placeholder="给电台起个名字"></span>
+          </label>
+          <label>HTTPS 音频地址
+            <span class="search-box"><input name="streamUrl" type="url" inputmode="url" maxlength="1000" required placeholder="https://" autocapitalize="none" spellcheck="false" aria-describedby="paste-instructions station-message"></span>
+          </label>
+          <p class="notice" id="station-message" role="status" hidden></p>
+          <button type="submit" class="button-primary">添加并播放</button>
+        </form>
+        <button id="directory-open" class="button-secondary empty-action" type="button"><svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg>去浏览器打开 Radio Browser</button>
+      </section>
+    </main>
+
+    <div class="bottom-area">
+      <div id="mini" class="mini-player" hidden><button id="mini-open"><span id="mini-title"></span><span id="mini-state"></span></button><button id="mini-control" aria-label="播放"><svg class="icon" aria-hidden="true"><use id="mini-icon" href="#i-play"></use></svg></button></div>
+      <nav class="navigation" aria-label="主导航">
+        <button type="button" data-screen="listen" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-radio"></use></svg><span>收听</span></button>
+        <button type="button" data-screen="catalog"><svg class="icon" aria-hidden="true"><use href="#i-stations"></use></svg><span>电台</span></button>
+        <button type="button" data-screen="saved"><svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg><span>收藏</span></button>
+      </nav>
+    </div>
+  </div>
+
+  <dialog id="timer-dialog" aria-labelledby="timer-title">
+    <form id="timer-form">
+      <h2 id="timer-title">定时停止</h2>
+      <div class="timer-options"><button type="button" data-minutes="15">15 分钟</button><button type="button" data-minutes="30">30 分钟</button><button type="button" data-minutes="45">45 分钟</button><button type="button" data-minutes="60">60 分钟</button></div>
+      <label class="timer-input"><span>自订分钟数</span><input name="minutes" type="number" inputmode="numeric" min="1" max="180" required placeholder="1–180"></label>
+      <div class="dialog-actions"><button id="timer-cancel" type="button">取消</button><button id="timer-off" type="button" hidden>关闭定时</button><button class="button-primary" type="submit">开始</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
