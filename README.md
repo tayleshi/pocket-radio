@@ -35,4 +35,4 @@ APK 位于 `app/build/outputs/apk/debug/`。调试包仅供本地构建和测试
 欢迎通过 GitHub Issues 报告问题，通过 Pull Request 提交改进。提交素材时请附上出处和允许再分发的许可。示例以合成测试数据或明确允许再分发的内容为准。
 
 - [@tayleshi](https://github.com/tayleshi) 发起项目、提出功能需求并参与真机测试。
-- ChatGPT（Codex，AI 开发助手）协助界面、Android 功能、测试和开源文档。
+- [ChatGPT（Codex）](https://github.com/codex)（AI 开发助手）协助界面、Android 功能、测试和开源文档。
